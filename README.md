@@ -1,163 +1,104 @@
-# Image_Acqusition-_using_Web_Camera
-## Name: MUKESH.D
-## Register no:212224040204
+# Histogram-of-an-images
+## NAME : MUKESH D
+## REGISTER NUMBER : 212224040204
 
-## Aim:
- 
-To write a python program using OpenCV to capture the image from the web camera and do the following image manipulations.
-i) Write the frame as JPG 
-ii) Display the video 
-iii) Display the video by resizing the window
-iv) Rotate and display the video
+## Aim
+To obtain a histogram for finding the frequency of pixels in an Image with pixel values ranging from 0 to 255. Also write the code using OpenCV to perform histogram equalization.
 
-## Software Used
+## Software Required:
 Anaconda - Python 3.7
-## Algorithm
-### Step 1:
-Import OpenCV Package.
 
-### Step 2:
-Capture Video from Webcam. Use VideoCapture(0) to access the webcam and start capturing video.
+## Algorithm:
+### Step1:
+Read the gray and color image using imread()
 
-### Step 3:
-Read Video or Image. Utilize 'imread' to read a video frame or image from the webcam.
+### Step2:
+Print the image using imshow().
 
-### Step 4:
-Save Image to File. Employ 'imwrite' to save the captured image to a file.
 
-### Step 5:
-Display Video or Image. Use 'imshow' to display the captured video frame or image.
 
-### Step 6:
-End Program with 'q'. Allow the program to be terminated by pressing the 'q' key.
+### Step3:
+Use calcHist() function to mark the image in graph frequency for gray and color image.
+
+### step4:
+Use calcHist() function to mark the image in graph frequency for gray and color image.
+
+### Step5:
+The Histogram of gray scale image and color image is shown.
 
 
 ## Program:
-### Developed By: S.T.DHANAAAKHAASH
-### Register No: 212224240032
+```python
+# Developed By: MUKESH D
+# Register Number: 212224040204
 
-
-## i) Write the frame as JPG file
-
-```
 import cv2
+import numpy as np
 import matplotlib.pyplot as plt
-from IPython.display import clear_output
-import time
-cap = cv2.VideoCapture(0)
-ret, frame = cap.read()
-if ret:
-    cv2.imwrite("Sharon.jpg", frame)
-cap.release()
-captured_image = cv2.imread('Sharon.jpg')
-plt.imshow(captured_image[:,:,::-1])
+
+image = cv2.imread('rose.jpg')
+
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+hist_original = cv2.calcHist([gray_image], [0], None, [256], [0, 256])
+
+equalized_image = cv2.equalizeHist(gray_image)
+
+hist_equalized = cv2.calcHist([equalized_image], [0], None, [256], [0, 256])
+
+plt.figure(figsize=(10, 7))
+
+plt.subplot(2, 2, 1)
+plt.imshow(gray_image, cmap='gray')
+plt.title('Original Grayscale Image')
 plt.axis('off')
+
+plt.subplot(2, 2, 2)
+plt.imshow(equalized_image, cmap='gray')
+plt.title('Equalized Image')
+plt.axis('off')
+
+plt.subplot(2, 2, 3)
+plt.plot(hist_original, color='black')
+plt.title('Original Histogram')
+plt.xlim([0, 256])
+
+
+
+plt.subplot(2, 2, 4)
+plt.plot(hist_equalized, color='black')
+plt.title('Equalized Histogram')
+plt.xlim([0, 256])
+
+plt.tight_layout()
 plt.show()
 
-```
 
 
-## ii) Display the video
-
-```
-cap = cv2.VideoCapture(0)
-
-for i in range(50):
-    ret, frame = cap.read()
-    if not ret:
-        break
-    frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    clear_output(wait=True)
-    plt.imshow(frame_rgb)
-    plt.axis('off')
-    plt.show()
-    time.sleep(0.05)
-
-cap.release()
-```
 
 
-## iii) Display the video by resizing the window
+
 
 ```
-
-cap = cv2.VideoCapture(0)
-
-for i in range(50):
-    ret, frame = cap.read()
-    if not ret:
-        break
-    resized_frame = cv2.resize(frame, (100, 150))  # Resize to 320x240
-    frame_rgb = cv2.cvtColor(resized_frame, cv2.COLOR_BGR2RGB)
-    clear_output(wait=True)
-    plt.imshow(frame_rgb)
-    plt.axis('off')
-    plt.show()
-    time.sleep(0.05)
-
-cap.release()
-  
-
-```
+## Output:
+### Input Grayscale Image and Color Image
 
 
-## iv) Rotate and display the video
+<img width="306" height="427" alt="image" src="https://github.com/user-attachments/assets/dcfc76c0-b0b8-4f23-a200-17647e6b584a" />
 
-```
-cap = cv2.VideoCapture(0)
 
-for i in range(50):
-    ret, frame = cap.read()
-    if not ret:
-        break
-    rotated_frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
-    frame_rgb = cv2.cvtColor(rotated_frame, cv2.COLOR_BGR2RGB)
-    clear_output(wait=True)
-    plt.imshow(frame_rgb)
-    plt.axis('off')
-    plt.show()
-    time.sleep(0.05)
+### Histogram of Grayscale Image and any channel of Color Image
 
-cap.release() 
-```
+<img width="647" height="426" alt="image" src="https://github.com/user-attachments/assets/979cbe92-d9a6-418b-9669-646626573eb8" />
 
-## Output
 
-### i) Write the frame as JPG image
 
-<img width="635" height="477" alt="image" src="https://github.com/user-attachments/assets/43990967-f9bf-4ffd-a4d7-6c3a2032b505" />
+### Histogram Equalization of Grayscale Image.
+
+<img width="665" height="430" alt="image" src="https://github.com/user-attachments/assets/2748fc56-0868-4bf1-878c-fc56be73ff0c" />
 
 
 
 
-
-
-
-### ii) Display the video
-
-<img width="641" height="488" alt="image" src="https://github.com/user-attachments/assets/2619b6cc-d6aa-4a3e-a119-70c852444ff5" />
-
-
-
-
-
-### iii) Display the video by resizing the window
-
-
-<img width="361" height="487" alt="image" src="https://github.com/user-attachments/assets/d54c16dd-08bf-46bb-94c0-b844d21af54a" />
-
-
-
-
-### iv) Rotate and display the video
-
-<img width="370" height="476" alt="image" src="https://github.com/user-attachments/assets/a075ea8a-ac6c-4ea7-bddf-6198a6871d7b" />
-
-
-
-
-
-
-
-## Result:
-Thus the image is accessed from webcamera and displayed using openCV.
+## Result: 
+Thus the histogram for finding the frequency of pixels in an image with pixel values ranging from 0 to 255 is obtained. Also,histogram equalization is done for the gray scale image using OpenCV.
